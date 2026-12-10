@@ -20,6 +20,7 @@ This service exposes an HTTP interface around an LLM-powered code review pipelin
 | `GET` | `/` | Health check returning service status and active model ID |
 | `POST` | `/review` | Validates `file_name` and `code`, runs structured AI review, and saves the result to SQLite |
 | `GET` | `/reviews` | Retrieves all stored code reviews ordered from newest to oldest |
+| `DELETE` | `/reviews/{review_id}` | Deletes a stored code review by ID and returns `404` if not found |
 
 ## Setup & Local Development
 

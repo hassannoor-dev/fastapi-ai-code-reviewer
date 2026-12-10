@@ -137,3 +137,12 @@ def list_reviews() -> list[StoredReview]:
             )
         )
     return results
+
+
+@app.delete("/reviews/{review_id}")
+def delete_review(review_id: int) -> dict[str, str]:
+    with sqlite3.connect(DB_PATH) as conn:
+        cursor = conn.execute("DELETE FROM reviews WHERE id = ?", (review_id,))
+        if cursor.rowcount == 0:
+            raise HTTPException(status_code=404, detail=f"Review with id {review_id} not found.")
+    return {"status": "deleted", "id": str(review_id)}
